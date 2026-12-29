@@ -1,0 +1,15 @@
+// Garde l'application dans le téléphone : elle s'ouvre sans connexion et se met à jour en arrière-plan.
+const CACHE = 'alerte-cholera';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.open(CACHE).then(async c => {
+    const old = await c.match(e.request, { ignoreSearch: true });
+    const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; });
+    if (!old) return net;
+    e.waitUntil(net.catch(() => {}));
+    return old;
+  }));
+});

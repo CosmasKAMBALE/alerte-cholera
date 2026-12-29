@@ -1,0 +1,3 @@
+Alerte choléra RDC, version installable sur téléphone
+Mettez tous les fichiers de ce dossier à la racine d'un dépôt GitHub public, puis : Settings > Pages > Deploy from a branch > main > /(root) > Save.
+Ne changez pas les noms des fichiers. Aucun chiffre saisi dans l'application n'est envoyé au site.
